@@ -99,6 +99,7 @@ export const createHomeStyles = (colors: ColorScheme) => {
         },
         input: {
             flex: 1,
+            minWidth: 0, // yan yana kutuların ekrandan taşmaması için
             borderWidth: 2,
             borderRadius: 16,
             paddingHorizontal: 16,
