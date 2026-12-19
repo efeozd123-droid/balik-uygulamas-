@@ -42,6 +42,15 @@ const TabsLayout = () => {
                     )
                 }}
             />
+            <Tabs.Screen
+                name="about"
+                options={{
+                    title : "Hakkında",
+                    tabBarIcon : ({color,size})=>(
+                        <Ionicons name={"information-circle"} size={size} color={color}/>
+                    )
+                }}
+            />
         </Tabs>
     )
 }
