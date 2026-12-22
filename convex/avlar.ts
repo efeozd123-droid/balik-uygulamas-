@@ -2,8 +2,12 @@ import {mutation, query} from "./_generated/server";
 import {ConvexError, v} from "convex/values";
 import {avAlanlari} from "./schema";
 
-// En fazla kaç kayıt okunacağı (tablo büyüdükçe sorgu yavaşlamasın diye)
-const MAKS_KAYIT = 500;
+// Listede en fazla kaç kayıt okunacağı (Convex bir sorguda en çok 4096 okumaya izin verir,
+// fotoğraf adresleri de okuma sayılabileceği için pay bırakılır)
+const MAKS_KAYIT = 2000;
+
+// Sıfırlamada tek seferde kaç kayıt silineceği
+const SILME_ADEDI = 500;
 
 // Telefonun saati biraz ileri olabilir, bu yüzden bir günlük pay bırakılır
 const BIR_GUN = 24 * 60 * 60 * 1000;
@@ -111,11 +115,11 @@ export const avSil = mutation({
     },
 });
 
-// Her şeyi silmek için işlem
+// Her şeyi silmek için işlem (tek seferde SILME_ADEDI kadar siler, kayıt kalmayınca 0 döner)
 export const avlariTemizle = mutation({
     args : {},
     handler : async (ctx) => {
-        const avlar = await ctx.db.query("avlar").take(MAKS_KAYIT);
+        const avlar = await ctx.db.query("avlar").take(SILME_ADEDI);
         for (const av of avlar){
             if(av.fotografId) await ctx.storage.delete(av.fotografId);
             await ctx.db.delete(av._id);

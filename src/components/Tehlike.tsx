@@ -5,6 +5,7 @@ import {createSettingsStyles} from "@/styles/settings.styles";
 import {api} from "../../convex/_generated/api";
 import {useMutation} from "convex/react";
 import {LinearGradient} from "expo-linear-gradient";
+import {hepsiniSil} from "@/utils/av";
 import {onayIste, uyar} from "@/utils/uyari";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
@@ -20,8 +21,8 @@ const Tehlike = () => {
             "Hepsini Sil",
             async () => {
                 try {
-                    const sonuc = await avlariTemizle();
-                    uyar("Günlük Sıfırlandı", `${sonuc.deleteCount} av kaydı silindi.`);
+                    const silinen = await hepsiniSil(() => avlariTemizle());
+                    uyar("Günlük Sıfırlandı", `${silinen} av kaydı silindi.`);
                 } catch (e) {
                     console.log("Sıfırlama hatası",e);
                     uyar("Sıfırlama Hatası","Av kayıtları silinirken hata oluştu");

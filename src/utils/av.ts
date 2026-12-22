@@ -27,6 +27,16 @@ export const tarihYaz = (zaman : number) : string => {
     return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()}`;
 };
 
+// Kayıtlar parça parça silindiği için hiç kayıt kalmayana kadar tekrarlar, toplam sayıyı döner
+export const hepsiniSil = async (parcaSil : () => Promise<{deleteCount : number}>) : Promise<number> => {
+    let toplam = 0;
+    while (true){
+        const {deleteCount} = await parcaSil();
+        if(deleteCount === 0) return toplam;
+        toplam += deleteCount;
+    }
+};
+
 // Aynı kelimenin farklı yazımlarını eşitler: "LÜFER", "Lüfer" ve "lufer" -> "lufer"
 export const metniSadelestir = (metin : string) : string =>
     metin

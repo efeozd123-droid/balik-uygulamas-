@@ -3,6 +3,7 @@ import {convexTest} from "convex-test";
 import {describe, expect, test} from "vitest";
 import {api} from "../convex/_generated/api";
 import schema from "../convex/schema";
+import {hepsiniSil} from "@/utils/av";
 
 const moduller = import.meta.glob("../convex/**/*.*s");
 const LEVREK = {balikTuru : "Levrek", agirlik : 2.5, yer : "Boğaz"};
@@ -107,4 +108,25 @@ test("sıfırlama bütün kayıtları ve fotoğrafları siler", async () => {
     await t.mutation(api.avlar.avEkle, LEVREK);
     expect(await t.mutation(api.avlar.avlariTemizle)).toEqual({deleteCount : 2});
     expect(await fotografVarMi(t, fotografId)).toBe(false);
+});
+
+describe("500'den fazla kayıt", () => {
+    const cokKayitliKur = async () => {
+        const t = kur();
+        await t.run(async (ctx) => {
+            for (let i = 0; i < 501; i++) await ctx.db.insert("avlar", {...LEVREK, serbestBirakildi : false});
+        });
+        return t;
+    };
+
+    test("listede hepsi görünür", async () => {
+        const t = await cokKayitliKur();
+        expect(await t.query(api.avlar.getAvlar)).toHaveLength(501);
+    });
+
+    test("sıfırlama hiç kayıt bırakmaz ve toplam sayıyı döner", async () => {
+        const t = await cokKayitliKur();
+        expect(await hepsiniSil(() => t.mutation(api.avlar.avlariTemizle))).toBe(501);
+        expect(await t.query(api.avlar.getAvlar)).toHaveLength(0);
+    });
 });
