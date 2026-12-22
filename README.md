@@ -5,10 +5,13 @@ Veriler **Convex** veritabanında saklanır.
 
 ## Özellikler
 
-- Balık türü, ağırlık (kg), yer ve notla av kaydı ekleme
+- Balık türü, ağırlık (kg), boy (cm), yer, yem, tarih ve notla av kaydı ekleme
+- Ava kameradan veya galeriden fotoğraf ekleme, fotoğrafı büyütme
 - Kayıtları düzenleme ve silme
-- Denize geri bırakılan balıkları işaretleme
-- İstatistikler: toplam av, toplam ağırlık, en ağır balık, geri bırakılan sayısı
+- Türe, yere veya yeme göre arama; tarihe ve ağırlığa göre sıralama
+- Denize geri bırakılan balıkları işaretleme ve filtreleme
+- İstatistikler: özet, son 6 ayın grafiği, tür rekorları, en verimli yerler ve yemler
+- Şehre göre hava durumu, 3 günlük tahmin ve rüzgâra göre av notu
 - Karanlık mod (tercih telefonda saklanır)
 - Tüm kayıtları sıfırlama
 
@@ -35,29 +38,47 @@ Veriler **Convex** veritabanında saklanır.
 
    Telefondaki **Expo Go** ile QR kodu okut. Tarayıcıda denemek için `w` tuşuna bas.
 
+Örnek yapılandırma `.env.example` dosyasındadır. Hava durumu servisi API anahtarı istemez.
+
+## Testler
+
+```bash
+npm test
+```
+
+Convex fonksiyonları, arama/sıralama, istatistik ve hava durumu hesaplamaları test edilir.
+
 ## Veritabanı
 
 `convex/schema.ts` içindeki **avlar** tablosu:
 
-| Alan               | Tip       | Açıklama                         |
-|--------------------|-----------|----------------------------------|
-| `balikTuru`        | string    | Örn: Levrek, Çipura              |
-| `agirlik`          | number    | kg cinsinden                     |
-| `yer`              | string    | Avın yapıldığı yer               |
-| `notlar`           | string?   | İsteğe bağlı not                 |
-| `serbestBirakildi` | boolean   | Balık denize geri bırakıldı mı?  |
-| `_creationTime`    | number    | Convex'in otomatik eklediği tarih |
+| Alan               | Tip            | Açıklama                                   |
+|--------------------|----------------|--------------------------------------------|
+| `balikTuru`        | string         | Örn: Levrek, Çipura                        |
+| `agirlik`          | number         | kg cinsinden                               |
+| `yer`              | string         | Avın yapıldığı yer                         |
+| `notlar`           | string?        | İsteğe bağlı not                           |
+| `avTarihi`         | number?        | Avın tarihi (yoksa `_creationTime` geçerli) |
+| `boy`              | number?        | cm cinsinden                               |
+| `yem`              | string?        | Kullanılan yem                             |
+| `fotografId`       | Id<_storage>?  | Convex dosya deposundaki fotoğraf          |
+| `serbestBirakildi` | boolean        | Balık denize geri bırakıldı mı?            |
+| `_creationTime`    | number         | Convex'in otomatik eklediği tarih          |
+
+Fotoğrafların kendisi Convex dosya deposunda durur, tabloda sadece id'leri tutulur.
+Av silinince veya fotoğraf değişince eski fotoğraf depodan da silinir.
 
 `convex/avlar.ts` içindeki fonksiyonlar:
 
-| Fonksiyon                | Tür      | Görevi                              |
-|--------------------------|----------|-------------------------------------|
-| `getAvlar`               | query    | Tüm avları en yeniden eskiye getirir |
-| `avEkle`                 | mutation | Yeni av ekler                        |
-| `avGuncelle`             | mutation | Avı günceller                        |
-| `avSil`                  | mutation | Avı siler                            |
-| `toggleSerbestBirakildi` | mutation | Geri bırakıldı işaretini değiştirir  |
-| `avlariTemizle`          | mutation | Tüm avları siler                     |
+| Fonksiyon                | Tür      | Görevi                                       |
+|--------------------------|----------|----------------------------------------------|
+| `getAvlar`               | query    | Avları tarih ve fotoğraf adresiyle getirir   |
+| `fotografYuklemeAdresi`  | mutation | Fotoğraf yüklemek için geçici adres oluşturur |
+| `avEkle`                 | mutation | Yeni av ekler                                |
+| `avGuncelle`             | mutation | Avı günceller                                |
+| `avSil`                  | mutation | Avı ve fotoğrafını siler                     |
+| `toggleSerbestBirakildi` | mutation | Geri bırakıldı işaretini değiştirir          |
+| `avlariTemizle`          | mutation | Tüm avları ve fotoğrafları siler             |
 
 ## Klasör Yapısı
 
@@ -66,16 +87,29 @@ convex/
   schema.ts            Veritabanı şeması
   avlar.ts             Query ve mutation fonksiyonları
 src/
-  app/
-    _layout.tsx        ConvexProvider + ThemeProvider + Stack
-    (tabs)/
-      _layout.tsx      Alt sekmeler (Avlarım, Ayarlar, Hakkında)
-      index.tsx        Av listesi, düzenleme, silme
-      settings.tsx     İstatistikler, tercihler, sıfırlama
-      about.tsx        Hakkında
-  components/          Header, AvGiris, EmptyState, LoadingScreen,
-                       ProgressStats, Tercihler, Tehlike
-  hooks/useTheme.tsx   Tema context'i (açık / karanlık)
-  styles/              createHomeStyles, createSettingsStyles
-  utils/av.ts          Ağırlık ve tarih yardımcı fonksiyonları
+  app/(tabs)/          Ekranlar: Avlarım, Hava, İstatistik, Ayarlar, Hakkında
+  components/          Ekranların kullandığı bileşenler
+    AvFormu, FormAlani, FotografSecici, TarihSecici   Ekleme/düzenleme formu
+    AvKarti, AramaFiltre, FotografModal, Header       Av listesi
+    ProgressStats, AylikGrafik, GrupListesi           İstatistikler
+    HavaKartlari                                      Hava durumu
+    SayfaDuzeni, Bolum, EmptyState, LoadingScreen     Ortak bileşenler
+    Tercihler, Tehlike                                Ayarlar
+  hooks/
+    useTheme           Tema (açık / karanlık)
+    useAvFormu         Form değerleri ve kaydetme
+    useHavaDurumu      Hava durumunu getirme, son şehri saklama
+  styles/              Stil dosyaları
+  utils/
+    av, filtre, istatistik, hava   Hesaplama ve veri fonksiyonları
+    foto, uyari                    Fotoğraf seçme/yükleme, uyarı pencereleri
+tests/                 Otomatik testler
 ```
+
+## Kullanılan Dış Kaynaklar
+
+- [Expo](https://docs.expo.dev) ve [React Native](https://reactnative.dev)
+- [Convex](https://docs.convex.dev): veritabanı ve dosya deposu
+- [Open-Meteo](https://open-meteo.com): hava durumu verisi (CC BY 4.0), konum verisi GeoNames
+- [Ionicons](https://ionic.io/ionicons): ikonlar
+- [DateTimePicker](https://github.com/react-native-datetimepicker/datetimepicker): tarih seçici
