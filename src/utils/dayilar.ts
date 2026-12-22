@@ -13,7 +13,8 @@ export interface Dayi {
     bolge : string;
     yuz : string;
     soz : string;
-    bilgi : AvBilgisi | null; // null: bölgede av yasak
+    avYasak : boolean;
+    bilgi : AvBilgisi;
     uyari : string;
 }
 
@@ -27,16 +28,28 @@ export const DAYILAR : Dayi[] = [
         ad : "Kemal Dayı",
         bolge : "Karantina",
         yuz : "👴",
-        soz : "Evlat, burası iç körfez, olta atmak yasak. Çayını iç, manzaraya bak, oltayı Güzelbahçe'ye sakla.",
-        bilgi : null,
+        soz : "Burada kıyıdan olta atanı çok gördüm evlat, ama iç körfez yasak bölge. Kim ne tutar anlatırım, sen oltayı Güzelbahçe'ye sakla.",
+        bilgi : {
+            balik : "Çipura, levrek, mırmır, granyöz",
+            yem : "Boru kurdu, mamun, madya",
+            takim : "Tek iğneli, gezer kurşunlu dip takımı",
+            zaman : "Çipura ve levrek için temmuz-ağustos",
+        },
+        avYasak : true,
         uyari : IC_KORFEZ_UYARISI,
     },
     {
         ad : "Hasan Dayı",
         bolge : "Bostanlı",
         yuz : "🧔",
-        soz : "Burada çipura da var kefal de, ama yasak hattı buradan başlıyor. Cezası da var, balığı da yenmez. Körfezin dışına çık.",
-        bilgi : null,
+        soz : "Burada çipura da var kefal de, ama yasak hattı buradan başlıyor. Cezası da var, balığı da yenmez.",
+        bilgi : {
+            balik : "Çipura (lidaki), kefal, levrek, isparoz",
+            yem : "Boru kurdu, mamun, karides",
+            takim : "2-3 numara tek iğneli, gezer kurşunlu dip takımı",
+            zaman : "Kefal ve levrek yıl boyu",
+        },
+        avYasak : true,
         uyari : IC_KORFEZ_UYARISI,
     },
     {
@@ -50,6 +63,7 @@ export const DAYILAR : Dayi[] = [
             takim : "Tek iğneli, gezer kurşunlu dip takımı. Kalamar için kalamar zokası",
             zaman : "En verimli dönem eylül-kasım",
         },
+        avYasak : false,
         uyari : GENEL_UYARI,
     },
     {
@@ -63,6 +77,7 @@ export const DAYILAR : Dayi[] = [
             takim : "Kurşunlu dip takımı",
             zaman : "Mırmır için gece",
         },
+        avYasak : false,
         uyari : GENEL_UYARI,
     },
     {
@@ -76,6 +91,7 @@ export const DAYILAR : Dayi[] = [
             takim : "Dip oltası. Kefal için yüzer takım",
             zaman : "Lüfer için sonbahar",
         },
+        avYasak : false,
         uyari : "Ayıbalığı mevkii fok alanıdır, orada kıyıdan olta atmak yasak.",
     },
     {
@@ -89,6 +105,7 @@ export const DAYILAR : Dayi[] = [
             takim : "Yemli dip takımı",
             zaman : "Lidaki ve mırmır için nisan ortasından sonra",
         },
+        avYasak : false,
         uyari : "Foça özel çevre koruma bölgesidir. Gitmeden ilçedeki yasak yerleri sor.",
     },
 ];

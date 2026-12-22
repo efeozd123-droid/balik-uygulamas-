@@ -4,8 +4,8 @@ import {DAYILAR, turTavsiyesi} from "@/utils/dayilar";
 
 const tut = (...turler : string[]) => turler.map((balikTuru) => ({balikTuru, agirlik : 1})) as Av[];
 
-test("iç körfez bölgelerinde av bilgisi verilmez, yasak uyarısı çıkar", () => {
-    const yasaklar = DAYILAR.filter(({bilgi}) => !bilgi);
+test("iç körfez bölgelerinde yasak uyarısı çıkar", () => {
+    const yasaklar = DAYILAR.filter(({avYasak}) => avYasak);
     expect(yasaklar.map(({bolge}) => bolge)).toEqual(["Karantina", "Bostanlı"]);
     for (const {uyari} of yasaklar) expect(uyari).toContain("yasak");
 });

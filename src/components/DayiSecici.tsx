@@ -20,13 +20,13 @@ const DayiSecici = ({secili, onSec} : Props) => {
                     style={[settingsStyles.dayiCard, dayi === secili && settingsStyles.dayiCardActive]}
                     onPress={() => onSec(dayi)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${dayi.bolge}, ${dayi.ad}${dayi.bilgi ? "" : ", av yasak"}`}
+                    accessibilityLabel={`${dayi.bolge}, ${dayi.ad}${dayi.avYasak ? ", av yasak" : ""}`}
                     accessibilityState={{selected : dayi === secili}}
                 >
                     <Text style={settingsStyles.dayiFace}>{dayi.yuz}</Text>
                     <Text style={settingsStyles.listTitle}>{dayi.bolge}</Text>
                     <Text style={settingsStyles.listSubtitle}>{dayi.ad}</Text>
-                    {!dayi.bilgi && <Text style={settingsStyles.dayiBan}>Av yasak</Text>}
+                    {dayi.avYasak && <Text style={settingsStyles.dayiBan}>Av yasak</Text>}
                 </Pressable>
             ))}
         </View>

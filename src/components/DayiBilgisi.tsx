@@ -14,28 +14,27 @@ const SATIRLAR : {alan : keyof AvBilgisi; baslik : string; ikon : IoniconsIconNa
     {alan : "zaman", baslik : "Zaman", ikon : "time-outline"},
 ];
 
-// Seçilen dayının sözü, bölgesinin av bilgileri ve uyarısı
+// Seçilen dayının sözü, bölgesinin uyarısı ve av bilgileri
 const DayiBilgisi = ({dayi} : {dayi : Dayi}) => {
     const {colors} = useTheme();
     const settingsStyles = createSettingsStyles(colors);
-    const {bilgi} = dayi;
-    const uyariRengi = bilgi ? colors.warning : colors.danger;
+    const uyariRengi = dayi.avYasak ? colors.danger : colors.warning;
     return (
         <Bolum baslik={`${dayi.yuz} ${dayi.ad} diyor ki`}>
             <KonusmaBalonu metin={dayi.soz}/>
-            {bilgi && SATIRLAR.map(({alan, baslik, ikon}) => (
+            <View style={[settingsStyles.notice, {borderColor : uyariRengi}]}>
+                <Ionicons name={dayi.avYasak ? "close-circle" : "warning"} size={22} color={uyariRengi}/>
+                <Text style={settingsStyles.infoText}>{dayi.uyari}</Text>
+            </View>
+            {SATIRLAR.map(({alan, baslik, ikon}) => (
                 <View key={alan} style={settingsStyles.listRow}>
                     <Ionicons name={ikon} size={24} color={colors.primary}/>
                     <View style={settingsStyles.listText}>
                         <Text style={settingsStyles.listSubtitle}>{baslik}</Text>
-                        <Text style={settingsStyles.listTitle}>{bilgi[alan]}</Text>
+                        <Text style={settingsStyles.listTitle}>{dayi.bilgi[alan]}</Text>
                     </View>
                 </View>
             ))}
-            <View style={[settingsStyles.notice, {borderColor : uyariRengi}]}>
-                <Ionicons name={bilgi ? "warning" : "close-circle"} size={22} color={uyariRengi}/>
-                <Text style={settingsStyles.infoText}>{dayi.uyari}</Text>
-            </View>
         </Bolum>
     )
 }

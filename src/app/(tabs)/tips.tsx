@@ -9,7 +9,7 @@ import SayfaDuzeni from "@/components/SayfaDuzeni";
 import {DAYILAR, turTavsiyesi} from "@/utils/dayilar";
 
 // İlk açılışta avın serbest olduğu bir bölge seçili gelir
-const ILK_DAYI = DAYILAR.find((dayi) => dayi.bilgi) ?? DAYILAR[0];
+const ILK_DAYI = DAYILAR.find((dayi) => !dayi.avYasak) ?? DAYILAR[0];
 
 const Tips = () => {
     const [dayi, setDayi] = useState(ILK_DAYI);
