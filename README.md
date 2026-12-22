@@ -121,6 +121,6 @@ tests/                 Otomatik testler
 Balıkçı Dayılar sayfasındaki bölge bilgileri şu kaynaklardan derlendi. Dayılar hayali karakterlerdir.
 Yasaklar ve boy sınırları değişebilir, ava çıkmadan güncel tebliğe bakılmalıdır.
 
-- [5/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği](https://faolex.fao.org/docs/pdf/tur207884.pdf): iç körfezdeki av yasağının sınırı
+- [6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği](https://mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.40946.pdf) ve [16 Nisan 2025 değişikliği](https://www.resmigazete.gov.tr/eskiler/2025/04/20250416-4.htm): iç körfezdeki av yasağının sınırı
 - [NTV](https://www.ntv.com.tr/galeri/turkiye/izmir-korfezinde-balik-tutulmamasi-icin-uyari-afisleri-asildi,y9Ly8ZuC6Umr1YWa2fWGeA) ve [Ege Postası](https://www.egepostasi.com/haber/Korfez-de-olumler-sonrasi-olta-atanlar-tepki-cekmisti-1986-dan-beri-avlanmak-yasak/369039): iç körfezde av yasağı haberleri
 - [İz Gazete](https://www.izgazete.net/izmirde-balik-tutulacak-yerler-hangi-ilcede-hangi-balik-var), [Türk Balık Avı](https://www.turkbalikavi.com/konu/guzelbahce-av-meralari-avlak-yerleri.7324/) ve [Balık Tahmini](https://baliktahmini.com/blog/izmir-balik-avi-yerleri-rehberi): bölgelere göre balık, yem ve takım

@@ -17,7 +17,7 @@ export interface Dayi {
     uyari : string;
 }
 
-const IC_KORFEZ_UYARISI = "Bostanlı Sazburnu ile Üçkuyular Vapur İskelesi arasındaki hattın doğusunda amatör av yasak. Uzmanlar buradan tutulan balığın yenmemesini öneriyor.";
+const IC_KORFEZ_UYARISI = "İnciraltı Kent Ormanı ile Bostanlı arasındaki hattın doğusunda amatör av yasak (6/2 sayılı tebliğ). Uzmanlar buradan tutulan balığın yenmemesini öneriyor.";
 const GENEL_UYARI = "Boy sınırları ve yasaklar değişebilir. Ava çıkmadan güncel tebliğe bak.";
 
 // İzmir Körfezi'nin bölgelerini anlatan dayılar (hayali karakterler).
