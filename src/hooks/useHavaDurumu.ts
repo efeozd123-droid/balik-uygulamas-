@@ -17,7 +17,9 @@ const useHavaDurumu = () => {
         try {
             const sonuc = await havaDurumuGetir(sehir);
             setHava(sonuc);
-            await AsyncStorage.setItem(KAYIT_ANAHTARI, sonuc.sehir);
+            // Şehir kaydedilemese bile hava durumu gösterilmeye devam eder
+            AsyncStorage.setItem(KAYIT_ANAHTARI, sonuc.sehir)
+                .catch((error) => console.log("Şehir kaydedilemedi",error));
         } catch (error) {
             console.log("Hava durumu hatası",error);
             // fetch internet yokken TypeError fırlatır, onun mesajı kullanıcıya gösterilmez
@@ -29,7 +31,9 @@ const useHavaDurumu = () => {
     }, []);
 
     useEffect(() => {
-        AsyncStorage.getItem(KAYIT_ANAHTARI).then((sehir) => sehirAra(sehir ?? VARSAYILAN_SEHIR));
+        AsyncStorage.getItem(KAYIT_ANAHTARI)
+            .catch(() => null)
+            .then((sehir) => sehirAra(sehir ?? VARSAYILAN_SEHIR));
     }, [sehirAra]);
 
     return {hava, hata, yukleniyor, sehirAra};
