@@ -1,21 +1,40 @@
-// Kullanıcının yazdığı ağırlığı sayıya çevirir ("2,5" ve "2.5" ikisi de olur)
-// Geçersizse null döner
-export const agirlikCevir = (metin : string) : number | null => {
-    const sayi = parseFloat(metin.replace(",", ".").trim());
+import {FunctionReturnType} from "convex/server";
+import {api} from "../../convex/_generated/api";
+
+// Listede gösterilen av kaydı (tarih ve fotoğraf adresiyle birlikte)
+export type Av = FunctionReturnType<typeof api.avlar.getAvlar>[number];
+
+// Kullanıcının yazdığı sayıyı çevirir ("2,5" ve "2.5" ikisi de olur)
+// Geçersizse veya 0'dan büyük değilse null döner
+export const sayiCevir = (metin : string) : number | null => {
+    const sayi = Number(metin.replace(",", ".").trim());
     if(!Number.isFinite(sayi) || sayi <= 0) return null;
     return sayi;
 };
 
-// 2.5 -> "2,5 kg"
-export const agirlikYaz = (agirlik : number) : string => {
-    const yuvarlanmis = Math.round(agirlik * 100) / 100;
-    return `${String(yuvarlanmis).replace(".", ",")} kg`;
-};
+// 2.5 -> "2,5"
+export const sayiYaz = (sayi : number) : string =>
+    String(Math.round(sayi * 100) / 100).replace(".", ",");
 
-// Zaman damgasını "19.12.2026 14:05" şekline çevirir
+export const agirlikYaz = (agirlik : number) : string => `${sayiYaz(agirlik)} kg`;
+
+export const boyYaz = (boy : number) : string => `${sayiYaz(boy)} cm`;
+
+// Zaman damgasını "19.12.2026" şekline çevirir
 export const tarihYaz = (zaman : number) : string => {
     const tarih = new Date(zaman);
     const iki = (sayi : number) => String(sayi).padStart(2, "0");
-    return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()} ` +
-        `${iki(tarih.getHours())}:${iki(tarih.getMinutes())}`;
+    return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()}`;
 };
+
+// Aynı kelimenin farklı yazımlarını eşitler: "LÜFER", "Lüfer" ve "lufer" -> "lufer"
+export const metniSadelestir = (metin : string) : string =>
+    metin
+        .trim()
+        .replace(/[İIı]/g, "i")
+        .toLowerCase()
+        .replace(/ş/g, "s")
+        .replace(/ç/g, "c")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ö/g, "o");

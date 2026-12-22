@@ -1,10 +1,11 @@
-import {View, Text, Pressable, Alert} from 'react-native'
+import {View, Text, Pressable} from 'react-native'
 import React from 'react'
 import useTheme from "@/hooks/useTheme";
 import {createSettingsStyles} from "@/styles/settings.styles";
 import {api} from "../../convex/_generated/api";
 import {useMutation} from "convex/react";
 import {LinearGradient} from "expo-linear-gradient";
+import {onayIste, uyar} from "@/utils/uyari";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
 const Tehlike = () => {
@@ -13,29 +14,20 @@ const Tehlike = () => {
     const avlariTemizle = useMutation(api.avlar.avlariTemizle);
 
     const handleReset = () => {
-        Alert.alert(
+        onayIste(
             "Günlüğü Sıfırla",
-            "⚠️ Tüm av kayıtları kalıcı olarak silinecek! Bu işlem geri alınamaz!",
-            [
-                {text:"İptal",style:"cancel"},
-                {
-                    text:"Hepsini Sil",
-                    style:"destructive",
-                    onPress: async () => {
-                        try {
-                            const sonuc = await avlariTemizle();
-                            Alert.alert(
-                                "Günlük Sıfırlandı",
-                                `${sonuc.deleteCount} av kaydı silindi.`
-                            )
-                        }catch (e) {
-                            console.log("Sıfırlama hatası",e);
-                            Alert.alert("Sıfırlama Hatası","Av kayıtları silinirken hata oluştu");
-                        }
-                    }
+            "⚠️ Tüm av kayıtları ve fotoğrafları kalıcı olarak silinecek! Bu işlem geri alınamaz!",
+            "Hepsini Sil",
+            async () => {
+                try {
+                    const sonuc = await avlariTemizle();
+                    uyar("Günlük Sıfırlandı", `${sonuc.deleteCount} av kaydı silindi.`);
+                } catch (e) {
+                    console.log("Sıfırlama hatası",e);
+                    uyar("Sıfırlama Hatası","Av kayıtları silinirken hata oluştu");
                 }
-            ]
-        )
+            }
+        );
     }
 
     return (

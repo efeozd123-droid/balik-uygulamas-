@@ -2,24 +2,17 @@ import {View, Text} from 'react-native'
 import React from 'react'
 import useTheme from "@/hooks/useTheme";
 import {createSettingsStyles} from "@/styles/settings.styles";
-import {useQuery} from "convex/react";
-import {api} from "../../convex/_generated/api";
 import {LinearGradient} from "expo-linear-gradient";
 import Ionicons, {IoniconsIconName} from "@react-native-vector-icons/ionicons";
-import {agirlikYaz} from "@/utils/av";
+import Bolum from "@/components/Bolum";
+import {agirlikYaz, Av} from "@/utils/av";
+import {ozetHesapla} from "@/utils/istatistik";
 
-const ProgressStats = () => {
+const ProgressStats = ({avlar} : {avlar : Av[]}) => {
     const {colors} = useTheme();
     const settingsStyles = createSettingsStyles(colors);
 
-    const avlar = useQuery(api.avlar.getAvlar);
-    const toplamAv = avlar ? avlar.length : 0;
-    const toplamAgirlik = avlar ? avlar.reduce((toplam, av) => toplam + av.agirlik, 0) : 0;
-    const serbestSayisi = avlar ? avlar.filter((av) => av.serbestBirakildi).length : 0;
-    // En ağır balığı bul
-    const enAgir = avlar && avlar.length > 0
-        ? avlar.reduce((enBuyuk, av) => (av.agirlik > enBuyuk.agirlik ? av : enBuyuk))
-        : null;
+    const {toplamAv, toplamAgirlik, serbestSayisi, enAgir} = ozetHesapla(avlar);
 
     const istatistikler : {
         ikon : IoniconsIconName;
@@ -59,11 +52,7 @@ const ProgressStats = () => {
     ];
 
     return (
-        <LinearGradient
-            colors={colors.gradients.surface}
-            style={settingsStyles.section}
-        >
-            <Text style={settingsStyles.sectionTitle}>İstatistikler</Text>
+        <Bolum baslik="Özet">
             <View style={settingsStyles.statsContainer}>
                 {istatistikler.map((istatistik) => (
                     <LinearGradient
@@ -79,14 +68,14 @@ const ProgressStats = () => {
                                 <Ionicons name={istatistik.ikon} size={20} color="#fff" />
                             </LinearGradient>
                         </View>
-                        <View>
+                        <View style={settingsStyles.statText}>
                             <Text style={settingsStyles.statNumber}>{istatistik.deger}</Text>
                             <Text style={settingsStyles.statLabel}>{istatistik.etiket}</Text>
                         </View>
                     </LinearGradient>
                 ))}
             </View>
-        </LinearGradient>
+        </Bolum>
     )
 }
 export default ProgressStats

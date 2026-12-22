@@ -33,7 +33,16 @@
           "imageWidth": 76
         }
       ],
-      "@react-native-vector-icons/ionicons"
+      "@react-native-vector-icons/ionicons",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ava fotoğraf ekleyebilmen için galerine erişmemiz gerekiyor.",
+          "cameraPermission": "Avının fotoğrafını çekebilmen için kamerana erişmemiz gerekiyor.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

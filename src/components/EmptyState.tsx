@@ -3,9 +3,15 @@ import React from 'react'
 import {LinearGradient} from "expo-linear-gradient";
 import useTheme from "@/hooks/useTheme";
 import {createHomeStyles} from "@/styles/home.styles";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons, {IoniconsIconName} from "@react-native-vector-icons/ionicons";
 
-const EmptyState = () => {
+interface Props {
+    ikon? : IoniconsIconName;
+    baslik : string;
+    aciklama : string;
+}
+
+const EmptyState = ({ikon = "fish-outline", baslik, aciklama} : Props) => {
     const {colors} = useTheme();
     const homeStyles = createHomeStyles(colors);
     return (
@@ -13,10 +19,10 @@ const EmptyState = () => {
             <LinearGradient colors={colors.gradients.empty}
                             style={homeStyles.emptyIconContainer}
             >
-                <Ionicons name="fish-outline" size={70} color={colors.primary} />
+                <Ionicons name={ikon} size={70} color={colors.primary} />
             </LinearGradient>
-            <Text style={homeStyles.emptyText}>Henüz Av Yok</Text>
-            <Text style={homeStyles.emptySubtext}>İlk avını yukarıdaki formdan ekle 🎣</Text>
+            <Text style={homeStyles.emptyText}>{baslik}</Text>
+            <Text style={homeStyles.emptySubtext}>{aciklama}</Text>
         </View>
     )
 }

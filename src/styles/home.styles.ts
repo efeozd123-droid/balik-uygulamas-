@@ -86,42 +86,67 @@ export const createHomeStyles = (colors: ColorScheme) => {
             textAlign: "right",
             color: colors.success,
         },
-        // ---------- AV GİRİŞ FORMU ----------
-        inputSection: {
-            paddingHorizontal: 24,
-            paddingBottom: 12,
+        // ---------- ARAMA VE FİLTRE ----------
+        filterSection: {
             gap: 12,
+            paddingBottom: 8,
         },
-        inputRow: {
+        searchBox: {
             flexDirection: "row",
-            alignItems: "flex-end",
-            gap: 12,
-        },
-        input: {
-            flex: 1,
-            minWidth: 0, // yan yana kutuların ekrandan taşmaması için
+            alignItems: "center",
+            gap: 10,
+            marginHorizontal: 24,
+            paddingHorizontal: 16,
             borderWidth: 2,
             borderRadius: 16,
-            paddingHorizontal: 16,
+            backgroundColor: colors.backgrounds.input,
+            borderColor: colors.border,
+        },
+        searchInput: {
+            flex: 1,
+            minWidth: 0,
             paddingVertical: 12,
             fontSize: 16,
             fontWeight: "500",
-            backgroundColor: colors.backgrounds.input,
-            borderColor: colors.border,
             color: colors.text,
         },
-        inputWide: {
-            flex: 2,
+        chipRow: {
+            gap: 8,
+            paddingHorizontal: 24,
+        },
+        chip: {
+            paddingHorizontal: 14,
+            paddingVertical: 10,
+            borderWidth: 1,
+            borderRadius: 20,
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+        },
+        chipActive: {
+            backgroundColor: "#0369a1",
+            borderColor: "#0369a1",
+        },
+        chipText: {
+            fontSize: 14,
+            fontWeight: "600",
+            color: colors.text,
+        },
+        chipTextActive: {
+            color: "#ffffff",
+        },
+        // ---------- EKLE BUTONU ----------
+        addButtonWrapper: {
+            position: "absolute",
+            right: 24,
+            bottom: 24,
         },
         addButton: {
-            width: 52,
-            height: 52,
-            borderRadius: 26,
+            width: 64,
+            height: 64,
+            borderRadius: 32,
             justifyContent: "center",
             alignItems: "center",
-        },
-        addButtonDisabled: {
-            opacity: 0.5,
+            elevation: 8,
         },
         // ---------- AV LİSTESİ ----------
         avList: {
@@ -131,13 +156,12 @@ export const createHomeStyles = (colors: ColorScheme) => {
             paddingHorizontal: 24,
             paddingBottom: 100,
         },
-        avItemWrapper: {
-            marginVertical: 10,
-        },
         avItem: {
             flexDirection: "row",
             alignItems: "flex-start",
-            padding: 20,
+            gap: 16,
+            marginVertical: 8,
+            padding: 16,
             borderRadius: 20,
             shadowColor: colors.shadow,
             shadowOffset: {
@@ -148,15 +172,10 @@ export const createHomeStyles = (colors: ColorScheme) => {
             shadowRadius: 8,
             elevation: 8,
         },
-        checkbox: {
-            marginRight: 16,
-            marginTop: 2,
-        },
-        checkboxInner: {
-            width: 32,
-            height: 32,
-            borderRadius: 16,
-            borderWidth: 2,
+        avPhoto: {
+            width: 84,
+            height: 84,
+            borderRadius: 14,
             justifyContent: "center",
             alignItems: "center",
         },
@@ -216,45 +235,21 @@ export const createHomeStyles = (colors: ColorScheme) => {
             marginTop: 16,
         },
         actionButton: {
-            width: 40,
-            height: 40,
-            borderRadius: 20,
+            width: 44,
+            height: 44,
+            borderRadius: 22,
             justifyContent: "center",
             alignItems: "center",
         },
-        // ---------- DÜZENLEME ----------
-        editContainer: {
+        // ---------- BÜYÜK FOTOĞRAF ----------
+        photoModal: {
             flex: 1,
+            justifyContent: "center",
+            backgroundColor: "rgba(0,0,0,0.92)",
         },
-        editInput: {
-            borderWidth: 2,
-            borderRadius: 14,
-            paddingHorizontal: 14,
-            paddingVertical: 10,
-            fontSize: 16,
-            fontWeight: "500",
-            marginBottom: 10,
-            backgroundColor: colors.backgrounds.editInput,
-            borderColor: colors.primary,
-            color: colors.text,
-        },
-        editButtons: {
-            flexDirection: "row",
-            gap: 12,
-            marginTop: 6,
-        },
-        editButton: {
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 8,
-            paddingHorizontal: 16,
-            paddingVertical: 10,
-            borderRadius: 12,
-        },
-        editButtonText: {
-            color: "#ffffff",
-            fontSize: 14,
-            fontWeight: "600",
+        photoModalImage: {
+            width: "100%",
+            height: "80%",
         },
         // ---------- BOŞ LİSTE ----------
         emptyContainer: {

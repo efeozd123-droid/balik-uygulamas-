@@ -86,6 +86,9 @@ export const createSettingsStyles = (colors: ColorScheme) => {
             justifyContent: "center",
             alignItems: "center",
         },
+        statText: {
+            flex: 1,
+        },
         statNumber: {
             fontSize: 28,
             fontWeight: "800",
@@ -154,6 +157,119 @@ export const createSettingsStyles = (colors: ColorScheme) => {
             fontSize: 17,
             fontWeight: "600",
             color: colors.danger,
+        },
+        // ---------- GRAFİK VE LİSTELER ----------
+        chart: {
+            flexDirection: "row",
+            alignItems: "flex-end",
+            gap: 12,
+        },
+        chartColumn: {
+            flex: 1,
+            alignItems: "center",
+        },
+        chartValue: {
+            fontSize: 14,
+            fontWeight: "700",
+            marginBottom: 4,
+            color: colors.text,
+        },
+        chartBar: {
+            width: 24,
+            borderTopLeftRadius: 4,
+            borderTopRightRadius: 4,
+            backgroundColor: colors.primary,
+        },
+        chartLabel: {
+            alignSelf: "stretch",
+            paddingTop: 8,
+            fontSize: 13,
+            fontWeight: "600",
+            textAlign: "center",
+            color: colors.textMuted,
+        },
+        chartAxis: {
+            height: 1,
+            backgroundColor: colors.border,
+        },
+        listRow: {
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            paddingVertical: 12,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.border,
+        },
+        listText: {
+            flex: 1,
+        },
+        listTitle: {
+            fontSize: 16,
+            fontWeight: "700",
+            color: colors.text,
+        },
+        listSubtitle: {
+            fontSize: 14,
+            fontWeight: "500",
+            marginTop: 2,
+            color: colors.textMuted,
+        },
+        listValue: {
+            fontSize: 16,
+            fontWeight: "800",
+            color: colors.primary,
+        },
+        // ---------- HAVA DURUMU ----------
+        citySearch: {
+            flexDirection: "row",
+            gap: 12,
+        },
+        cityInput: {
+            flex: 1,
+            minWidth: 0,
+            borderWidth: 2,
+            borderRadius: 16,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            fontSize: 16,
+            fontWeight: "500",
+            backgroundColor: colors.backgrounds.input,
+            borderColor: colors.border,
+            color: colors.text,
+        },
+        cityButton: {
+            width: 52,
+            height: 52,
+            borderRadius: 16,
+            justifyContent: "center",
+            alignItems: "center",
+        },
+        weatherNow: {
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 20,
+        },
+        temperature: {
+            fontSize: 44,
+            fontWeight: "800",
+            letterSpacing: -1,
+            color: colors.text,
+        },
+        notice: {
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+            marginTop: 16,
+            padding: 14,
+            borderRadius: 14,
+            borderWidth: 2,
+        },
+        sourceText: {
+            fontSize: 13,
+            textAlign: "center",
+            textDecorationLine: "underline",
+            color: colors.textMuted,
         },
         // ---------- HAKKINDA ----------
         paragraph: {

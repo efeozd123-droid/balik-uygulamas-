@@ -1,10 +1,13 @@
 import React from 'react'
 import {Tabs} from "expo-router";
+import {useSafeAreaInsets} from "react-native-safe-area-context";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import useTheme from "@/hooks/useTheme";
 
 const TabsLayout = () => {
     const {colors} = useTheme();
+    // Telefonun alt çizgisi/tuşları için bırakılacak boşluk
+    const {bottom} = useSafeAreaInsets();
     return (
         <Tabs screenOptions={{
             headerShown: false,
@@ -14,12 +17,12 @@ const TabsLayout = () => {
                 backgroundColor: colors.surface,
                 borderTopColor: colors.border,
                 borderTopWidth : 2,
-                height: 90,
-                paddingBottom : 30,
-                paddingTop: 10,
+                height: 70 + bottom,
+                paddingBottom : 4 + bottom,
+                paddingTop: 6,
             },
             tabBarLabelStyle: {
-                fontSize : 14,
+                fontSize : 12,
                 fontWeight: "600",
             },
         }}
@@ -30,6 +33,24 @@ const TabsLayout = () => {
                     title : "Avlarım",
                     tabBarIcon: ({color,size})=>(
                         <Ionicons name={"fish-outline"} size={size} color={color}/>
+                    )
+                }}
+            />
+            <Tabs.Screen
+                name="weather"
+                options={{
+                    title : "Hava",
+                    tabBarIcon : ({color,size})=>(
+                        <Ionicons name={"partly-sunny"} size={size} color={color}/>
+                    )
+                }}
+            />
+            <Tabs.Screen
+                name="stats"
+                options={{
+                    title : "İstatistik",
+                    tabBarIcon : ({color,size})=>(
+                        <Ionicons name={"stats-chart"} size={size} color={color}/>
                     )
                 }}
             />

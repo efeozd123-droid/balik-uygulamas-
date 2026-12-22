@@ -3,6 +3,7 @@ import React from 'react'
 import {LinearGradient} from "expo-linear-gradient";
 import useTheme from "@/hooks/useTheme";
 import {createSettingsStyles} from "@/styles/settings.styles";
+import Bolum from "@/components/Bolum";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
 const Tercihler = () => {
@@ -10,12 +11,7 @@ const Tercihler = () => {
     const settingsStyles = createSettingsStyles(colors);
 
     return (
-        <LinearGradient
-            colors={colors.gradients.surface}
-            style={settingsStyles.section}
-        >
-            <Text style={settingsStyles.sectionTitle}>Tercihler</Text>
-
+        <Bolum baslik="Tercihler">
             {/* Karanlık Mod */}
             <View style={[settingsStyles.settingItem,{borderBottomWidth:0}]}>
                 <View style={settingsStyles.settingLeft}>
@@ -34,7 +30,7 @@ const Tercihler = () => {
                     trackColor={{false:colors.border,true:colors.primary}}
                 />
             </View>
-        </LinearGradient>
+        </Bolum>
     )
 }
 export default Tercihler

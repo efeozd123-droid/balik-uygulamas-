@@ -7,6 +7,7 @@ import {api} from "../../convex/_generated/api";
 import {LinearGradient} from "expo-linear-gradient";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import {agirlikYaz} from "@/utils/av";
+import {ozetHesapla} from "@/utils/istatistik";
 
 const Header = () => {
 
@@ -14,9 +15,7 @@ const Header = () => {
     const homeStyles = createHomeStyles(colors);
     const avlar = useQuery(api.avlar.getAvlar);
 
-    const toplamAv = avlar ? avlar.length : 0;
-    const toplamAgirlik = avlar ? avlar.reduce((toplam, av) => toplam + av.agirlik, 0) : 0;
-    const serbestSayisi = avlar ? avlar.filter((av) => av.serbestBirakildi).length : 0;
+    const {toplamAv, toplamAgirlik, serbestSayisi} = ozetHesapla(avlar ?? []);
     const yuzde = toplamAv > 0 ? (serbestSayisi / toplamAv) * 100 : 0;
 
     return (
