@@ -12,6 +12,7 @@ Veriler **Convex** veritabanında saklanır.
 - Denize geri bırakılan balıkları işaretleme ve filtreleme
 - İstatistikler: özet, son 6 ayın grafiği, tür rekorları, en verimli yerler ve yemler
 - Şehre göre hava durumu, 3 günlük tahmin ve rüzgâra göre av notu
+- Balıkçı Dayılar: İzmir Körfezi'nin bölgelerine göre balık, yem ve takım bilgisi, av yasağı uyarısı ve en çok tutulan türe özel ipucu
 - Karanlık mod (tercih telefonda saklanır)
 - Tüm kayıtları sıfırlama
 
@@ -46,7 +47,7 @@ Veriler **Convex** veritabanında saklanır.
 npm test
 ```
 
-Convex fonksiyonları, arama/sıralama, istatistik ve hava durumu hesaplamaları test edilir.
+Convex fonksiyonları, arama/sıralama, istatistik, hava durumu ve dayı tavsiyeleri test edilir.
 
 ## Veritabanı
 
@@ -87,14 +88,16 @@ convex/
   schema.ts            Veritabanı şeması
   avlar.ts             Query ve mutation fonksiyonları
 src/
-  app/(tabs)/          Ekranlar: Avlarım, Hava, İstatistik, Ayarlar, Hakkında
+  app/(tabs)/          Sekmeler: Avlarım, Hava, İstatistik, Dayılar, Ayarlar
+  app/about.tsx        Hakkında sayfası (Ayarlar'dan açılır)
   components/          Ekranların kullandığı bileşenler
     AvFormu, FormAlani, FotografSecici, TarihSecici   Ekleme/düzenleme formu
     AvKarti, AramaFiltre, FotografModal, Header       Av listesi
     ProgressStats, AylikGrafik, GrupListesi           İstatistikler
     HavaKartlari                                      Hava durumu
+    DayiSecici, DayiBilgisi, KonusmaBalonu            Balıkçı dayılar
     SayfaDuzeni, Bolum, EmptyState, LoadingScreen     Ortak bileşenler
-    Tercihler, Tehlike                                Ayarlar
+    Tercihler, HakkindaBaglantisi, Tehlike            Ayarlar
   hooks/
     useTheme           Tema (açık / karanlık)
     useAvFormu         Form değerleri ve kaydetme
@@ -102,6 +105,7 @@ src/
   styles/              Stil dosyaları
   utils/
     av, filtre, istatistik, hava   Hesaplama ve veri fonksiyonları
+    dayilar                        Dayılar, bölge bilgileri ve tür tavsiyeleri
     foto, uyari                    Fotoğraf seçme/yükleme, uyarı pencereleri
 tests/                 Otomatik testler
 ```
@@ -113,3 +117,10 @@ tests/                 Otomatik testler
 - [Open-Meteo](https://open-meteo.com): hava durumu verisi (CC BY 4.0), konum verisi GeoNames
 - [Ionicons](https://ionic.io/ionicons): ikonlar
 - [DateTimePicker](https://github.com/react-native-datetimepicker/datetimepicker): tarih seçici
+
+Balıkçı Dayılar sayfasındaki bölge bilgileri şu kaynaklardan derlendi. Dayılar hayali karakterlerdir.
+Yasaklar ve boy sınırları değişebilir, ava çıkmadan güncel tebliğe bakılmalıdır.
+
+- [5/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği](https://faolex.fao.org/docs/pdf/tur207884.pdf): iç körfezdeki av yasağının sınırı
+- [NTV](https://www.ntv.com.tr/galeri/turkiye/izmir-korfezinde-balik-tutulmamasi-icin-uyari-afisleri-asildi,y9Ly8ZuC6Umr1YWa2fWGeA) ve [Ege Postası](https://www.egepostasi.com/haber/Korfez-de-olumler-sonrasi-olta-atanlar-tepki-cekmisti-1986-dan-beri-avlanmak-yasak/369039): iç körfezde av yasağı haberleri
+- [İz Gazete](https://www.izgazete.net/izmirde-balik-tutulacak-yerler-hangi-ilcede-hangi-balik-var), [Türk Balık Avı](https://www.turkbalikavi.com/konu/guzelbahce-av-meralari-avlak-yerleri.7324/) ve [Balık Tahmini](https://baliktahmini.com/blog/izmir-balik-avi-yerleri-rehberi): bölgelere göre balık, yem ve takım

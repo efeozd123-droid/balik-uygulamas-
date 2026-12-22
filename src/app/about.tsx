@@ -1,5 +1,6 @@
 import {View, Text} from 'react-native'
 import React from 'react'
+import {useRouter} from "expo-router";
 import Ionicons, {IoniconsIconName} from "@react-native-vector-icons/ionicons";
 import useTheme from "@/hooks/useTheme";
 import {createSettingsStyles} from "@/styles/settings.styles";
@@ -15,6 +16,7 @@ const OZELLIKLER : Madde[] = [
     {ikon : "water-outline", metin : "Denize geri bırakılan balıkları işaretleme"},
     {ikon : "stats-chart-outline", metin : "Aylık grafik, tür rekorları, en verimli yer ve yemler"},
     {ikon : "partly-sunny-outline", metin : "Şehre göre hava durumu ve 3 günlük tahmin"},
+    {ikon : "chatbubbles-outline", metin : "Balıkçı dayılardan İzmir Körfezi'nin bölgelerine göre balık, yem ve takım bilgisi"},
     {ikon : "moon-outline", metin : "Kaydedilen karanlık mod tercihi"},
 ];
 
@@ -30,6 +32,10 @@ const About = () => {
     const {colors} = useTheme();
     const settingsStyles = createSettingsStyles(colors);
 
+    const router = useRouter();
+    // Sayfa doğrudan açıldıysa geri gidecek yer yoktur, ana sayfaya dön
+    const handleGeri = () => router.canGoBack() ? router.back() : router.replace("/");
+
     const maddeListesi = (maddeler : Madde[]) => maddeler.map(({ikon, metin}) => (
         <View key={metin} style={settingsStyles.infoRow}>
             <Ionicons name={ikon} size={22} color={colors.primary}/>
@@ -38,7 +44,7 @@ const About = () => {
     ));
 
     return (
-        <SayfaDuzeni baslik="Hakkında" ikon="information-circle">
+        <SayfaDuzeni baslik="Hakkında" ikon="information-circle" onGeri={handleGeri}>
             <Bolum baslik="Balık Avı Günlüğü 🎣">
                 <Text style={settingsStyles.paragraph}>
                     Tuttuğun balıkları kaydedip takip edebileceğin bir av günlüğü.

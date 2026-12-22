@@ -14,6 +14,9 @@ export const createSettingsStyles = (colors: ColorScheme) => {
             paddingVertical: 32,
             paddingBottom: 24,
         },
+        backButton: {
+            marginRight: 8,
+        },
         titleContainer: {
             flexDirection: "row",
             alignItems: "center",
@@ -270,6 +273,47 @@ export const createSettingsStyles = (colors: ColorScheme) => {
             textAlign: "center",
             textDecorationLine: "underline",
             color: colors.textMuted,
+        },
+        // ---------- BALIKÇI DAYILAR ----------
+        dayiGrid: {
+            flexDirection: "row",
+            flexWrap: "wrap",
+            gap: 12,
+        },
+        dayiCard: {
+            flexGrow: 1,
+            flexBasis: "45%",
+            alignItems: "center",
+            padding: 14,
+            borderRadius: 16,
+            borderWidth: 2,
+            borderColor: colors.border,
+            backgroundColor: colors.surface,
+        },
+        dayiCardActive: {
+            borderColor: colors.primary,
+        },
+        dayiFace: {
+            fontSize: 40,
+            marginBottom: 6,
+        },
+        dayiBan: {
+            marginTop: 4,
+            fontSize: 13,
+            fontWeight: "700",
+            color: colors.danger,
+        },
+        bubble: {
+            padding: 18,
+            borderRadius: 18,
+            borderTopLeftRadius: 4,
+            backgroundColor: colors.gradients.empty[0],
+        },
+        bubbleText: {
+            fontSize: 17,
+            lineHeight: 25,
+            fontWeight: "500",
+            color: colors.text,
         },
         // ---------- HAKKINDA ----------
         paragraph: {

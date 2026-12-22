@@ -55,20 +55,20 @@ const TabsLayout = () => {
                 }}
             />
             <Tabs.Screen
+                name="tips"
+                options={{
+                    title : "Dayılar",
+                    tabBarIcon : ({color,size})=>(
+                        <Ionicons name={"chatbubbles"} size={size} color={color}/>
+                    )
+                }}
+            />
+            <Tabs.Screen
                 name="settings"
                 options={{
                     title : "Ayarlar",
                     tabBarIcon : ({color,size})=>(
                         <Ionicons name={"settings"} size={size} color={color}/>
-                    )
-                }}
-            />
-            <Tabs.Screen
-                name="about"
-                options={{
-                    title : "Hakkında",
-                    tabBarIcon : ({color,size})=>(
-                        <Ionicons name={"information-circle"} size={size} color={color}/>
                     )
                 }}
             />

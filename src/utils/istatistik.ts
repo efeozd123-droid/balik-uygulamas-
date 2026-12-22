@@ -10,6 +10,8 @@ export interface Grup {
     enAgir : number;
 }
 
+export type GrupAlani = "balikTuru" | "yer" | "yem";
+
 export interface AylikAv {
     anahtar : string;
     ay : string;
@@ -27,7 +29,7 @@ export const ozetHesapla = (avlar : Av[]) => ({
 });
 
 // Avları verilen alana göre gruplar ("Levrek" ve "levrek" aynı grup sayılır)
-export const grupla = (avlar : Av[], alan : "balikTuru" | "yer" | "yem") : Grup[] => {
+export const grupla = (avlar : Av[], alan : GrupAlani) : Grup[] => {
     const gruplar = new Map<string, Grup>();
     for (const av of avlar){
         const ad = av[alan];
@@ -46,8 +48,8 @@ export const grupla = (avlar : Av[], alan : "balikTuru" | "yer" | "yem") : Grup[
 export const turRekorlari = (avlar : Av[]) : Grup[] =>
     grupla(avlar, "balikTuru").sort((a, b) => b.enAgir - a.enAgir);
 
-// En çok av yapılan yerler veya en çok tutan yemler (eşitlikte ağır olan önde)
-export const enVerimliler = (avlar : Av[], alan : "yer" | "yem") : Grup[] =>
+// En çok tutulan türler, en çok av yapılan yerler veya en çok tutan yemler (eşitlikte ağır olan önde)
+export const enVerimliler = (avlar : Av[], alan : GrupAlani) : Grup[] =>
     grupla(avlar, alan).sort((a, b) => b.adet - a.adet || b.toplamAgirlik - a.toplamAgirlik);
 
 // Son 6 ayın av sayıları (av olmayan aylar 0 görünür)
