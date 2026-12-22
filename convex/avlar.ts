@@ -1,43 +1,92 @@
 import {mutation, query} from "./_generated/server";
 import {ConvexError, v} from "convex/values";
+import {avAlanlari} from "./schema";
 
 // En fazla kaç kayıt okunacağı (tablo büyüdükçe sorgu yavaşlamasın diye)
 const MAKS_KAYIT = 500;
 
-// Gelen verileri kontrol eden yardımcı fonksiyon
-const veriKontrol = (balikTuru : string, agirlik : number, yer : string) => {
-    if(!balikTuru.trim()) throw new ConvexError("Balık türü boş olamaz!");
-    if(!yer.trim()) throw new ConvexError("Av yeri boş olamaz!");
-    if(!Number.isFinite(agirlik) || agirlik <= 0) throw new ConvexError("Ağırlık 0'dan büyük olmalı!");
+// Telefonun saati biraz ileri olabilir, bu yüzden bir günlük pay bırakılır
+const BIR_GUN = 24 * 60 * 60 * 1000;
+
+type AvBilgisi = {
+    balikTuru : string;
+    agirlik : number;
+    yer : string;
+    notlar? : string;
+    avTarihi? : number;
+    boy? : number;
+    yem? : string;
 };
 
-// Bütün avları okumak için (en yeni en üstte)
+const pozitifMi = (sayi : number) => Number.isFinite(sayi) && sayi > 0;
+
+// Gelen verileri kontrol eden yardımcı fonksiyon
+const veriKontrol = (av : AvBilgisi) => {
+    if(!av.balikTuru.trim()) throw new ConvexError("Balık türü boş olamaz!");
+    if(!av.yer.trim()) throw new ConvexError("Av yeri boş olamaz!");
+    if(!pozitifMi(av.agirlik)) throw new ConvexError("Ağırlık 0'dan büyük olmalı!");
+    if(av.boy !== undefined && !pozitifMi(av.boy)) throw new ConvexError("Boy 0'dan büyük olmalı!");
+    if(av.avTarihi !== undefined && !(av.avTarihi <= Date.now() + BIR_GUN)){
+        throw new ConvexError("Av tarihi gelecekte olamaz!");
+    }
+};
+
+// Yazıların başındaki ve sonundaki boşlukları siler, boş olanları kaydetmez
+const veriTemizle = <T extends AvBilgisi>(av : T) => ({
+    ...av,
+    balikTuru : av.balikTuru.trim(),
+    yer : av.yer.trim(),
+    notlar : av.notlar?.trim() || undefined,
+    yem : av.yem?.trim() || undefined,
+});
+
+// Bütün avları okumak için (av tarihi en yeni olan en üstte)
 export const getAvlar = query({
     args : {},
     handler : async (ctx) => {
-        const avlar = await ctx.db.query("avlar").order("desc").take(MAKS_KAYIT);
-        return avlar;
+        const kayitlar = await ctx.db.query("avlar").order("desc").take(MAKS_KAYIT);
+        const avlar = await Promise.all(kayitlar.map(async (av) => ({
+            ...av,
+            // Tarih alanı olmayan eski kayıtlarda eklenme tarihi kullanılır
+            tarih : av.avTarihi ?? av._creationTime,
+            fotografUrl : av.fotografId ? await ctx.storage.getUrl(av.fotografId) : null,
+        })));
+        return avlar.sort((a, b) => b.tarih - a.tarih);
     },
+});
+
+// Fotoğrafın yükleneceği tek kullanımlık adresi oluşturur
+export const fotografYuklemeAdresi = mutation({
+    args : {},
+    handler : async (ctx) => await ctx.storage.generateUploadUrl(),
 });
 
 // Ekleme işlemi
 export const avEkle = mutation({
-    args : {
-        balikTuru : v.string(),
-        agirlik : v.number(),
-        yer : v.string(),
-        notlar : v.optional(v.string()),
-    },
+    args : avAlanlari,
     handler : async (ctx, args) => {
-        veriKontrol(args.balikTuru, args.agirlik, args.yer);
-        const avId = await ctx.db.insert("avlar",{
-            balikTuru : args.balikTuru.trim(),
-            agirlik : args.agirlik,
-            yer : args.yer.trim(),
-            notlar : args.notlar?.trim() || undefined,
-            serbestBirakildi : false,
+        veriKontrol(args);
+        return await ctx.db.insert("avlar",{...veriTemizle(args), serbestBirakildi : false});
+    },
+});
+
+// Güncelleme işlemi (gönderilmeyen isteğe bağlı alanlar kayıttan silinir)
+export const avGuncelle = mutation({
+    args : {id : v.id("avlar"), ...avAlanlari},
+    handler : async (ctx, {id, ...yeniAv}) => {
+        const eskiAv = await ctx.db.get(id);
+        if(!eskiAv) throw new ConvexError("Av kaydı bulunamadı!");
+        veriKontrol(yeniAv);
+        await ctx.db.patch(id,{
+            ...veriTemizle(yeniAv),
+            avTarihi : yeniAv.avTarihi,
+            boy : yeniAv.boy,
+            fotografId : yeniAv.fotografId,
         });
-        return avId;
+        // Fotoğraf değiştiyse veya kaldırıldıysa eskisini depodan sil
+        if(eskiAv.fotografId && eskiAv.fotografId !== yeniAv.fotografId){
+            await ctx.storage.delete(eskiAv.fotografId);
+        }
     },
 });
 
@@ -51,33 +100,14 @@ export const toggleSerbestBirakildi = mutation({
     },
 });
 
-// Silme işlemi
+// Silme işlemi (varsa fotoğrafı da silinir)
 export const avSil = mutation({
     args : {id : v.id("avlar")},
     handler : async (ctx, args) => {
-        await ctx.db.delete(args.id);
-    },
-});
-
-// Güncelleme işlemi
-export const avGuncelle = mutation({
-    args : {
-        id : v.id("avlar"),
-        balikTuru : v.string(),
-        agirlik : v.number(),
-        yer : v.string(),
-        notlar : v.optional(v.string()),
-    },
-    handler : async (ctx, args) => {
         const av = await ctx.db.get(args.id);
-        if(!av) throw new ConvexError("Av kaydı bulunamadı!");
-        veriKontrol(args.balikTuru, args.agirlik, args.yer);
-        await ctx.db.patch(args.id,{
-            balikTuru : args.balikTuru.trim(),
-            agirlik : args.agirlik,
-            yer : args.yer.trim(),
-            notlar : args.notlar?.trim() || undefined,
-        });
+        if(!av) return;
+        if(av.fotografId) await ctx.storage.delete(av.fotografId);
+        await ctx.db.delete(args.id);
     },
 });
 
@@ -87,6 +117,7 @@ export const avlariTemizle = mutation({
     handler : async (ctx) => {
         const avlar = await ctx.db.query("avlar").take(MAKS_KAYIT);
         for (const av of avlar){
+            if(av.fotografId) await ctx.storage.delete(av.fotografId);
             await ctx.db.delete(av._id);
         }
         return {deleteCount : avlar.length};
