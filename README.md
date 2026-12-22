@@ -3,6 +3,8 @@
 Tuttuğun balıkları kaydedip takip edebileceğin React Native (Expo) uygulaması.
 Veriler **Convex** veritabanında saklanır.
 
+Bu uygulama yapay zekâ desteğiyle yapılmıştır.
+
 ## Özellikler
 
 - Balık türü, ağırlık (kg), boy (cm), yer, yem, tarih ve notla av kaydı ekleme
