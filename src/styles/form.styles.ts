@@ -33,6 +33,7 @@ export const createFormStyles = (colors: ColorScheme) => {
         },
         // ---------- YAZI KUTULARI ----------
         field: {
+            width: "100%", // yan yana kutular yazıya göre değil, eşit genişlikte olsun
             flexGrow: 1,
             flexShrink: 1,
             minWidth: 0, // yan yana kutuların ekrandan taşmaması için
